@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>緊急災害搜救與通訊中繼動態編排器</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Load Marked.js for rendering markdown files inside the dashboard -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <div class="pulse-radar"></div>
+      <h1>Disaster Relief & Search-and-Rescue Orchestrator</h1>
+    </div>
+    
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('simulation')">📊 模擬主控台</button>
+      <button class="tab-btn" onclick="switchTab('infographic')">🎨 系統資訊圖表</button>
+      <button class="tab-btn" onclick="switchTab('report')">📄 書面研究報告</button>
+      <button class="tab-btn" onclick="switchTab('log')">📝 AI 開發日誌</button>
+    </nav>
+
+    <div class="header-meta">
+      <div>模型：<span class="badge">Gemini 3.5 Flash (High)</span></div>
+      <div>系統狀態：<span class="badge" id="global-status">READY</span></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: Simulation Console -->
+    <section id="tab-simulation" class="tab-content active">
+      <div class="dashboard-grid">
+        
+        <!-- Left: Simulator -->
+        <div class="glass-card">
+          <div class="card-header">
+            <h2 class="card-title">🌐 戰術無人機模擬沙盒 (2D Grid Simulation)</h2>
+            <span class="badge" id="sim-comms-badge" style="background: rgba(239, 68, 68, 0.1); color: var(--red); border-color: rgba(239, 68, 68, 0.2);">Comms: Down</span>
+          </div>
+
+          <div class="map-container">
+            <div class="map-grid-bg"></div>
+            <canvas id="simulation-canvas" width="400" height="400"></canvas>
+          </div>
+
+          <div class="sim-controls">
+            <button class="btn btn-primary" id="btn-start-sim" onclick="startSimulation()">⚡ 啟動 AI 編排搜救任務</button>
+            <button class="btn btn-secondary" onclick="resetSimulation()">🔄 重設沙盒</button>
+          </div>
+        </div>
+
+        <!-- Right: Terminal Agent Logs -->
+        <div class="glass-card terminal-panel">
+          <div class="card-header">
+            <h2 class="card-title">🤖 AI Agent 決策思維鏈 & 工具調用日誌</h2>
+            <span class="badge" style="background: rgba(139, 92, 246, 0.1); color: var(--purple); border-color: rgba(139, 92, 246, 0.2);">LLM Harness Loop</span>
+          </div>
+          
+          <div class="terminal-logs" id="terminal-logs-container">
+            <div class="log-entry system_event">
+              <div class="log-header">
+                <span>SYSTEM</span>
+                <span>READY</span>
+              </div>
+              <div class="log-title">系統已準備緒</div>
+              <div class="log-body">請點擊左側「啟動 AI 編排搜救任務」按鈕，觸發「通訊中斷與搜救」警報，並檢視 LLM 如何自主控制無人機隊與通訊中繼。</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: Infographic -->
+    <section id="tab-infographic" class="tab-content">
+      <div class="glass-card">
+        <div class="card-header">
+          <h2 class="card-title">🎨 AI Harness 系統架構與流程圖</h2>
+          <div class="infographic-menu">
+            <button class="infographic-menu-btn active" id="btn-arch" onclick="switchInfographic('architecture')">架構設計 (LLM + Tools + Memory)</button>
+            <button class="infographic-menu-btn" id="btn-seq" onclick="switchInfographic('sequence')">編排工作流 (Sequence Diagram)</button>
+            <button class="infographic-menu-btn" id="btn-tchain" onclick="switchInfographic('toolchain')">工具鏈資料流 (Data Pipeline)</button>
+          </div>
+        </div>
+        <div id="infographic-diagram-container">
+          <!-- Dynamic Infographic renders here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Research Report -->
+    <section id="tab-report" class="tab-content">
+      <div class="doc-viewer markdown-body" id="report-md-content">
+        <p>載入報告內容中...</p>
+      </div>
+    </section>
+
+    <!-- TAB 4: Dev Log -->
+    <section id="tab-log" class="tab-content">
+      <div class="doc-viewer markdown-body" id="log-md-content">
+        <p>載入開發日誌中...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Load simulation scripts -->
+  <script src="tools.js"></script>
+  <script src="agent.js"></script>
+  <script src="infographic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
